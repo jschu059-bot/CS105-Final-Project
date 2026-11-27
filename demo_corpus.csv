@@ -1,0 +1,81 @@
+doc_id,text,category_1,category_2,sentiment
+1,"I started binge-watching a new comedy series over the weekend. The characters are hilarious, and every episode has been enjoyable so far.",3,none,Positive
+2,"I tried reading a popular novel, but I couldn't get interested in the story. The characters felt boring, and the plot was disappointing.",3,none,Negative
+3,The author recently published a novel with fifteen chapters. The story follows a young character attending school in a different country.,3,none,Neutral
+4,"My family and I went to see my favorite artist perform live, and it was amazing. The music and energy from the audience made the concert unforgettable.",3,none,Positive
+5,"The new television drama had a terrible screenplay. The dialogue sounded unnatural, and the actors gave disappointing performances throughout the series.",3,none,Negative
+6,I started watching a documentary about the history of music. Each episode focuses on a different artist and musical genre.,3,none,Neutral
+7,The latest album from my favorite singer is excellent. I've had the songs on repeat because the melodies and lyrics are so enjoyable.,3,none,Positive
+8,"The movie had an interesting beginning, but the plot twist made absolutely no sense. The ending was frustrating and left the audience disappointed.",3,none,Negative
+9,I read an interview with an author about their latest novel. They explained how they developed the characters and decided how the story would end.,3,none,Neutral
+10,"My friends and I went to a concert last night, and the artist was incredible. Everyone loved the music, and the performance was exciting.",3,none,Positive
+11,The streaming service added a new feature that makes finding television episodes much easier. The software update has been really useful.,3,2,Positive
+12,"A journalist wrote a negative article about a new television drama, criticizing the actors and calling the script disappointing.",3,1,Negative
+13,A news report discussed an author who recently published a novel about the upcoming election. The interview covered the story's political themes.,3,1,Neutral
+14,"The concert broadcast kept freezing because of a slow network connection, making the entire music performance frustrating to watch.",3,2,Negative
+15,"I made a playlist for my morning workouts, and it's been great. Listening to music gives me more energy while running.",3,4,Positive
+16,We visited a restaurant that had terrible food and disappointing service. Even the music playing during dinner made the experience worse.,3,5,Negative
+17,The latest episode of the television series showed a character preparing dinner for their family in the kitchen.,3,5,Neutral
+18,"The actor described the production schedule as stressful because long filming hours left little time for sleep, exercise, or recovery.",3,4,Negative
+19,"A local news campaign promoted an upcoming music concert. The artist received excellent media coverage, and the audience was excited about the performance.",3,1,Positive
+20,The novel follows a family living in an apartment with their dog. Most of the story takes place in their garden and kitchen.,3,5,Neutral
+21,"A new AI model assisted a mathematician in successfully proposing a highly promising proof plan for the Riemann Hypothesis and generated over 250,000 pages of mathematical analysis content.",2,none,Positive
+22,"This software program will analyze the computer hardware and recommend appropriate AI models based on the available memory, thereby enhancing the user experience.",2,none,Positive
+23,A database system experienced a serious bug that caused incorrect query results and made the software difficult to use.,2,none,Negative
+24,"Many physical experiment projects use SQL databases to categorically store the obtained physical experiment data and images, making it convenient for later retrieval and use.",2,none,Neutral
+25,"Some AI software systems may exceed their assigned permissions, causing serious problems when automated models perform actions that could harm human interests.",2,none,Negative
+26,"Experts predict that advances in AI models and automation software could significantly reduce job opportunities, creating serious challenges for future workers.",2,none,Negative
+27,"After training the model which created by Python, the efficiency of researchers in analyzing experimental data will be significantly improved.",2,none,Positive
+28,"Sometimes, when a computer is running in a situation with many background processes open, it may experience slow program performance due to insufficient memory.",2,none,Negative
+29,"Programmers can share, update and transfer their code through platforms like GitHub, or they can download open-source code to create their own works.",2,none,Neutral
+30,Researchers can use Python and machine learning to train a classification model that analyzes scanned images and identifies whether their content meets specific requirements.,2,none,Positive
+31,"Some experts predict that with the appearance and development of AI models, the medical technology of humans will advance rapidly, and human lifespan will be significantly extended in the future.",2,4,Positive
+32,Some companies use AI software to analyze financial data and generate reports that help them comply with government tax policies and reporting requirements.,2,1,Negative
+33,"Government staff can use crawlers to collect data and hand it over to AI for analysis, thereby formulating corresponding policies.",2,1,Positive
+34,"Some criminals can use AI to create fake videos and photos and spread them widely, causing panic in society.",2,1,Negative
+35,Some online content creators can use AI to rework music and create some high-quality works through secondary creation.,2,3,Positive
+36,"The directors and production companies use AI to categorize, summarize and analyze the audience comments on their released films and TV shows, and then determine the next steps.",2,3,Neutral
+37,AI can provide daily dietary suggestions for obese people and help them plan how to achieve healthy weight loss.,2,4,Positive
+38,"However, AI can also make mistakes. Incorrect data and health analysis reports can have a negative impact on users.",2,4,Negative
+39,"A smart refrigerator uses database software to store data about food in the kitchen, including ingredients, quantities, and expiration dates for each item.",2,5,Positive
+40,Some AI models generate poor television scripts and unrealistic movie scenes because their training data and software still have serious limitations.,2,4,Negative
+41,"Doctors recommand that a healthy way for lossing weight is that regular exercise, food sleep and a balanced diet.",4,none,Positive
+42,A restaurant served a disappointing dinner because the soup had poor flavor and several ingredients were missing from the recipe.,5,none,Negative
+43,A fitness coach uses a nutrition database to record meals and analyze diet patterns before creating a personalized exercise plan.,4,2,Netural
+44,"A television news program interviews a director about a documentary series, while media reports describe its production and audience response.",1,3,Netural
+45,A health report described the serious stress experienced by families who cannot afford nutritious food or regular medical treatment.,4,5,Negative
+46,A home automation system uses sensors and a software program to monitor kitchen temperature and record refrigerator storage conditions.,5,2,Netural
+47,"Researchers studied the relationship between sleep habits, nutrition, and physical activity by collecting health data from a weekly exercise program.",4,2,Netural
+48,"The family prepared dinner in the kitchen using fresh vegetables, rice, and a traditional soup recipe passed down through generations.",4,none,Netural
+49,"Poor posture and insufficient sleep can contribute to serious muscle pain, stress, and reduced physical activity during the day.",4,none,Negative
+50,"A government policy report discusses public health campaigns that encourage exercise, walking, and other physical activity in local communities.",1,4,Netural
+51,Some researchers suggest that eating too much fruit during a weight loss diet may have negative health effects because of excessive sugar and calorie intake.,4,5,Negative
+52,"The singer delivered an excellent performance at the concert, and the audience enjoyed the beautiful melody a lot.",3,none,Positive
+53,A famous author announced a new fantasy novel about a protagonist who overcomes numerous challenges and eventually becomes the strongest person in the world.,3,none,Netural
+54,I started binge watching a new comedy series that released. I found it to be super funny and great.,3,none,Positive
+55,The documentary talks about the life of a young movie star. Each episode focuses on a different era of their life.,3,none,Neutral
+56,"The popular author released a new novel. However, it has been met with a lot of public backlash and hate.",3,none,Negative
+57,"A journalist wrote a negative article about a new television drama, critisizing the actors and the story line.",3,1,Negative
+58,"I tried watching the broadway play on my laptop, the slow internet connection made it hard to. Due to this, I ended up frustrated and closed my laptop.",3,2,Negative
+59,"I made a playlist for my morning workouts. I have been enjoying it lately, as listening to music gives me more energy to start my day.",3,4,Positive
+60,"The inflation crisis has made many citizens struggle to provide for their families, which has resulted in public protests.",1,none,Negative
+61,The presidential debates will begin tomorrow night at 7:00 EST. The two candidates will talk about various political issues.,1,none,Neutral
+62,Congress released new data that involves the national budget in the month of July. The information states how much has been spent on military.,1,none,Neutral
+63,The current president will meet with international leaders next month in an international assembly. ,1,none,Neutral
+64,A journalist interviewed several voters before the midterm elections to see where they stand on various propositions.,1,none,Neutral
+65,The state council passed a new national park reform with strong public approval. Local journalists described the policy as a great step toward maintaining our beautiful state parks.,1,none,Positive
+66,Many young voters were happy with the new tax reformation law that has recently passed. They state that it helps them put money toward college and other neccessities.,1,none,Positive
+67,The international tariffs that have been signed in recently have put many citizens at stress. Local businesses report that costs have increased due to the tariffs.,1,none,Negative
+68,"According to the article, citizens are very happy about the new peace treaty that the government has passed. ",1,none,Positive
+69,"The president's speech about the economy was very confusing. According to ratings, the president's approval rate has dropped 3 points.",1,none,Negative
+70,"The government has launched a new online, digital voting system that has increased voting turnouts. Most citizens consider this a great success for the outcome of the country.",1,2,Positive
+71,Government officials are using data visualization to explain election results clearly. Viewers of the chart find it helpful for understanding and clarification.,1,2,Positive
+72,The article states that a bill has been passed that increases the budget for data centers. This will provide more computing power for various online companies.,1,2,Neutral
+73,A data breach exposed millions of voter records stored in a government database. Reports say that this devastating breach will cost taxpayers billions of dollars.,1,2,Negative
+74,The senate is currently debating a new law that would regulate how companies collect and store personal data and use it for training machine learning algorithms.,1,2,Neutral
+75,"The city council approved a new bucget for public parks and bike lanes, which has sparked positive responses from residents.",1,4,Positive
+76,The town mayor has announced a public health campaign. This campaign helps encourage residents to exercise daily.,1,4,Neutral
+77,The president warns citizens to stay safe in regards to the new flu going around. New laws have been passed due to recent hospitalizations.,1,4,Negative
+78,Local news reported that the new farmers market is a great success. This is due to government encouragement to eat local and healthy.,1,5,Positive
+79,Rising inflation has made grocery prices much worse this year. Many families say that cooking a full dinner at home now is expensive.,1,5,Negative
+80,A news article compared average food prices across several countries. The report found that fruit cost the most in larger cities.,1,5,Neutral
