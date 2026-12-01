@@ -5,16 +5,18 @@ from sklearn.pipeline import make_pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
+import matplotlib.pyplot as plt
+from sklearn.metrics import ConfusionMatrixDisplay
 
 df = prepare_data()
 x = df["clean"]
 y = df["sentiment"]
 x_train, x_test, y_train, y_test = train_test_split(x,y,test_size=0.25,random_state=42,stratify=y)
-
-# Create model
 model = make_pipeline(TfidfVectorizer(),LogisticRegression(max_iter=1000))
-
 model.fit(x_train, y_train)
 y_pred = model.predict(x_test)
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print(classification_report(y_test, y_pred, zero_division=0))
+ConfusionMatrixDisplay.from_predictions( y_test, y_pred, labels=["Negative", "Neutral", "Positive"], cmap="Blues")
+plt.title("Logistic Regression - Sentiment Classification")
+plt.show()
