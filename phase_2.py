@@ -28,38 +28,24 @@ def preprocess(text, stem=False):
     if pd.isna(text):
         return []
     tokens = re.findall(r"[a-z]+", str(text).lower())
-    tokens = [
-        t for t in tokens
-        if t not in STOP_WORDS and len(t) > 1
-    ]
+    tokens = [ t for t in tokens if t not in STOP_WORDS and len(t) > 1 ]
     if stem:
         tokens = [stemmer.stem(t) for t in tokens]
-
     return tokens
 
 
 def prepare_data():
     file_path = Path(__file__).resolve().parent / "Team 5.xlsx"
     df = pd.read_excel(file_path, sheet_name="Corpus")
-    df["category_2"] = (
-        df["category_2"]
-        .fillna("none")
-        .astype(str)
-        .str.strip()
-    )
+    df["category_2"] = ( df["category_2"].fillna("none").astype(str).str.strip())
     df["sentiment"] = df["sentiment"].str.strip()
     df["category"] = df["category_1"].map(CAT_NAMES)
-    df["type"] = np.where(
-        df["category_2"] == "none",
-        "Single",
-        "Mixed"
-    )
+    df["type"] = np.where( df["category_2"] == "none","Single","Mixed")
     df["n_words"] = df["text"].str.split().str.len()
     df["tokens"] = df["text"].apply(preprocess)
     df["clean"] = df["tokens"].str.join(" ")
 
     return df
-
 def show_tokens(tokens, color="steelblue"):
     chips = "".join(
         f'<span style="background-color:{color};'
@@ -89,8 +75,7 @@ def main():
     print("RAW:", raw)
     print("\nSENTS:")
 
-    for s in sent_tokenize(raw):
-        print(" -", s)
+    for s in sent_tokenize(raw): print(" -", s)
 
     print("\nWORDS:")
     show_tokens(word_tokenize(raw))
@@ -122,8 +107,7 @@ def main():
     })
 
     ax = sizes.plot.bar(
-        color=["paleturquoise", "turquoise",
-               "teal", "darkslategray"],
+        color=["paleturquoise", "turquoise", "teal", "darkslategray"],
         rot=0,
         width=0.65,
         figsize=(8, 4)
@@ -149,8 +133,7 @@ def main():
     ax.set_title("15 most frequent words (after cleaning)")
     ax.set_xlabel("Count")
 
-    for i, v in enumerate(top[::-1]):
-        ax.text(v + 0.1, i, v, va="center", fontsize=9)
+    for i, v in enumerate(top[::-1]): ax.text(v + 0.1, i, v, va="center", fontsize=9)
 
     plt.show()
     bow_vectorizer = CountVectorizer()
@@ -166,10 +149,7 @@ def main():
     tfidf_vectorizer = TfidfVectorizer()
     x_tfidf = tfidf_vectorizer.fit_transform(df["clean"])
 
-    tfidf_df = pd.DataFrame(
-        x_tfidf.toarray(),
-        columns=tfidf_vectorizer.get_feature_names_out()
-    )
+    tfidf_df = pd.DataFrame(x_tfidf.toarray(), columns=tfidf_vectorizer.get_feature_names_out())
 
     print("TF-IDF Matrix Shape:", x_tfidf.shape)
     display(tfidf_df.head())
@@ -183,10 +163,7 @@ def main():
     print("\nDocument Type:")
     print(df["type"].value_counts())
 
-    assert df["sentiment"].isin(
-        ["Positive", "Negative", "Neutral"]
-    ).all()
-
+    assert df["sentiment"].isin(["Positive", "Negative", "Neutral"]).all()
     print("\nPreprocessing and vectorization completed!")
 if __name__ == "__main__":
     main()

@@ -7,6 +7,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.metrics import f1_score
 
 df = prepare_data()
 x = df["clean"]
@@ -17,6 +19,17 @@ model.fit(x_train, y_train)
 y_pred = model.predict(x_test)
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print(classification_report(y_test, y_pred, zero_division=0))
-ConfusionMatrixDisplay.from_predictions( y_test, y_pred, labels=["Negative", "Neutral", "Positive"], cmap="Blues")
+ConfusionMatrixDisplay.from_predictions( y_test, y_pred, labels=["Negative", "Netural", "Positive"], cmap="Blues")
 plt.title("Logistic Regression - Sentiment Classification")
 plt.show()
+
+vectorizers = { "BoW": CountVectorizer(), "TF-IDF": TfidfVectorizer()}
+
+for name, vectorizer in vectorizers.items():
+    clf = make_pipeline( vectorizer, LogisticRegression(max_iter=1000))
+    clf.fit(x_train, y_train)
+    pred = clf.predict(x_test)
+
+    print(f"\n{name}")
+    print("Accuracy:", accuracy_score(y_test, pred))
+    print("Macro F1:", f1_score(y_test, pred, average="macro"))
