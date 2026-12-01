@@ -10,9 +10,14 @@ from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics import f1_score
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import MultinomialNB
+from sklearn import svm, datasets
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+from sklearn.svm import SVC
 from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.metrics import f1_score
 
+#1
 df = prepare_data()
 x = df["clean"]
 y = df["sentiment"]
@@ -37,7 +42,7 @@ for name, vectorizer in vectorizers.items():
     print("Accuracy:", accuracy_score(y_test, pred))
     print("Macro F1:", f1_score(y_test, pred, average="macro"))
 
-
+#2
 x = df["clean"]
 y = df["category_1"]
 x_train, x_test, y_train, y_test = train_test_split( x, y, test_size=0.25, random_state=42, stratify=y)
@@ -66,3 +71,43 @@ for name, clf in knn_models.items():
     print(f"\n{name}")
     print("Accuracy:", accuracy_score(y_test, pred))
     print("Macro F1:", f1_score(y_test, pred, average="macro"))
+
+#3
+x = df["clean"]
+y = df["type"]
+x_train, x_test, y_train, y_test = train_test_split( x, y, test_size=0.25, random_state=42,stratify=y)
+nb_model = make_pipeline( CountVectorizer(), MultinomialNB())
+nb_model.fit(x_train, y_train)
+y_pred = nb_model.predict(x_test)
+print("\nNaive Bayes - Single vs Mixed Classification")
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred, zero_division=0))
+
+#4
+df["has_category_2"] = ((df["category_1"].astype(str) == "2") | (df["category_2"].astype(str) == "2")).astype(int)
+x = df["clean"]
+y = df["has_category_2"]
+print("\nCategory 2 Detection Distribution:")
+print(y.value_counts())
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.25, random_state=42, stratify=y)
+svm_model = make_pipeline( TfidfVectorizer(norm="l2"), SVC(kernel="linear", C=1.0))
+svm_model.fit(x_train, y_train)
+y_pred = svm_model.predict(x_test)
+print("\nSVM - Category 2 Detection")
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report( y_test, y_pred, zero_division=0))
+
+svm_models = {
+    "TF-IDF + Linear SVM": make_pipeline( TfidfVectorizer(norm="l2"), SVC(kernel="linear", C=1.0)),
+    "Binary + Linear SVM": make_pipeline(CountVectorizer(binary=True), SVC(kernel="linear", C=1.0))
+}
+
+for name, clf in svm_models.items():
+    clf.fit(x_train, y_train)
+    pred = clf.predict(x_test)
+
+    print(f"\n{name}")
+    print("Accuracy:", accuracy_score(y_test, pred))
+    print("Macro F1:", f1_score(
+        y_test, pred, average="macro", zero_division=0
+    ))
