@@ -27,7 +27,7 @@ model.fit(x_train, y_train)
 y_pred = model.predict(x_test)
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print(classification_report(y_test, y_pred, zero_division=0))
-ConfusionMatrixDisplay.from_predictions( y_test, y_pred, labels=["Negative", "Netural", "Positive"], cmap="Blues")
+ConfusionMatrixDisplay.from_predictions( y_test, y_pred, labels=["Negative", "Neutral", "Positive"], cmap="Blues")
 plt.title("Logistic Regression - Sentiment Classification")
 plt.show()
 
